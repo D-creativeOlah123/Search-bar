@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+        <style>
+             *{
+                margin: 0;
+                padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+            #result{
+                display: flex;
+                /* flex-direction: column; */
+                gap: 20px;
+            }
+        </style>
+</head>
+<body>
+    <input id="searchInput" class="form-control w-25" oninput="showFiltered()" type="text">
+     <br>
+     <div id="result"></div>
+     <!-- <textarea name="" id="" placeholder="text" rows="10" cols="50"></textarea> -->
+</body>
+</html>
+<script>
+      let products = [
+     'Rice',
+     'Groundnut',
+     'onions',
+     'Beans',
+     'Yam',
+     'Cherries'
+
+  ]  
+    function showFiltered() {
+        const searchInput = document.getElementById('searchInput')
+        const result = document.getElementById('result')
+        result.innerHTML=''
+        let input = searchInput.value.trim().toLowerCase();
+         let filteredProduct = products.filter(function (item) {
+     return item.toLowerCase().includes(input);
+
+  });
+  result.innerHTML = filteredProduct.map(item => `<button class ='btn btn-primary'>${item}</button>`).join('');
+    
+ console.log(filteredProduct);
+ }
+   window.onload = function () {
+    showFiltered();
+  };
+
+ 
+</script>

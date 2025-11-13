@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="searchInput" placeholder="Search for a product" oninput="filterProducts()">
+<div id="results"></div>
+
+<script>
+  const products = [
+    'rice',
+    'groundnut',
+    'onions',
+    'beans',
+    'yam',
+    'garri',
+    'plantain'
+  ];
+
+  function filterProducts() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.innerHTML = ''; // Clear previous results
+
+    const filtered = products.filter(product => product.toLowerCase().includes(input));
+
+    if (filtered.length === 0) {
+      resultsDiv.innerHTML = '<p>This product does not exist</p>';
+    } else {
+      filtered.forEach(item => {
+        const btn = document.createElement('button');
+        btn.textContent = item;
+        resultsDiv.appendChild(btn);
+      });
+    }
+  }
+</script>
+</body>
+</html>
